@@ -1,7 +1,7 @@
 ---
 id: boards
 name: Boards
-version: 0.3.0
+version: 0.3.1
 author: Michael Hejazi
 api: 0
 kind: [extension]
@@ -42,6 +42,9 @@ contributes:
     - label: board
       suffix: " — board"
       initial: "# {title} — board"
+      when:
+        setting: thread_boards
+        in: ["on"]
   schedule.kind:
     - name: expire
       calendar: "*-*-* *:23:00"
@@ -72,4 +75,4 @@ Keep notes and next steps as cards or Markdown — beside each thread, on one sh
 
 ## Technical details
 
-Thread boards read and save each thread’s Markdown using the revision returned when opened. The Chat board is an ordinary vault Markdown file at `Boards/Chat board.md`, created on first open with `# Chat board` and standard vault frontmatter, and read/saved with revision checks through Files. Conflicting edits stay in the tab for recovery. Scheduled cleanup scripts (`expiry.py`) run on the server to remove expired items from thread boards and the Chat board, and aged dated lines from the General board. Requires Loam 0.2.35 or later (for optional-agent `chat.draft`, alongside `rail.action`, `thread.list.action`, settings switches, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots).
+Thread boards read and save each thread’s Markdown using the revision returned when opened. The Chat board is an ordinary vault Markdown file at `Boards/Chat board.md`, created on first open with `# Chat board` and standard vault frontmatter, and read/saved with revision checks through Files. Conflicting edits stay in the tab for recovery. Scheduled cleanup scripts (`expiry.py`) run on the server to remove expired items from thread boards and the Chat board, and aged dated lines from the General board. Requires Loam 0.2.35 or later (for optional-agent `chat.draft`, alongside `rail.action`, `thread.list.action`, settings switches, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots); on Loam hosts supporting conditional `thread.file`, turning off **Thread boards** also omits per-thread board paths from thread prompts and releases the managed-file rename/move/delete guard on existing thread board files while keeping them untouched on disk.
