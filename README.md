@@ -9,6 +9,11 @@ Keep notes and next steps as cards or Markdown — beside each thread, on one sh
 
 Requires Loam 0.2.35 or later (which provides optional-agent `chat.draft` alongside `rail.action`, `thread.list.action`, switch settings, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots). Each thread owns its file; `Boards/Chat board.md` is created on first open with `# Chat board` and standard vault frontmatter. The hourly schedule removes cards after their explicit expiry date across thread boards and the Chat board. General also clears dated entries older than 14 days on a daily schedule. Imported historical lines can be retained by their content digest in the plugin data folder. The card editor and file projection are adapted from Loam under the GNU Affero General Public License, version 3. See LICENSE at the repository root.
 
+## What changed in 0.3.1
+
+- Gates `contributes.thread.file` behind the **Thread boards** switch (`when: {setting: thread_boards, in: ["on"]}`). On Loam hosts with conditional `thread.file` support, turning **Thread boards** off stops injecting per-thread board paths into thread prompts and releases the managed-file rename/move/delete guard on existing thread board files, while leaving all existing files untouched on disk and keeping **Chat board** expiry running cleanly.
+- No new permissions or reach (remains compatible with Loam 0.2.35 or later).
+
 ## What changed in 0.3.0
 
 - Adds **Start a thread** as the first action in every card’s menu (both Chat board and thread boards). Opens a new thread with an unsent composer draft quoting the card’s full text (keeping links), creator, date, and board/section — opening with that agent when the card was written by a persona, or with no pre-selected agent for your own or other cards.
