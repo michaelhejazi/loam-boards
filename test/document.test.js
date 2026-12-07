@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { boardLines, editBoard, moveBoardItem, addBoardItem } from '../boards/page/items.js'
-import { applyCardText, cardText, docText, applyDocText, boardProjection, recoverBoard } from '../boards/page/document.js'
-import { setOwner } from '../boards/page/installation.js'
+import { boardLines, editBoard, moveBoardItem, addBoardItem } from '../page/items.js'
+import { applyCardText, cardText, docText, applyDocText, boardProjection, recoverBoard } from '../page/document.js'
+import { setOwner } from '../page/installation.js'
 
 const source = '---\r\nlabels: [sample]\r\n---\r\n# Plans\r\n\r\n## Next\n* [ ] 2026-11-19 · Read **the draft** <!-- Sam · new · until 2027-01-01 · extra -->\r\n\n## Later\n'
 test('Cards and Files preserve source bytes on a no-op and preserve metadata on an edit', () => {

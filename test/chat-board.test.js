@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { activate } from '../boards/page/main.js'
-import { boardProjection } from '../boards/page/document.js'
-import { installation, setGeneralPath } from '../boards/page/installation.js'
+import { activate } from '../page/main.js'
+import { boardProjection } from '../page/document.js'
+import { installation, setGeneralPath } from '../page/installation.js'
 
 function fakeNode(tag, attrs = {}, ...children) {
   const node = {

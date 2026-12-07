@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {boardLines, boardBlocks, reflowBoardQuotes, editBoard, markBoardSeen, addBoardItem, formatCardThreadDraft} from '../boards/page/items.js'
-import {setBoardExpiry} from '../boards/page/document.js'
-import {setOwner, setGeneralPath} from '../boards/page/installation.js'
+import {boardLines, boardBlocks, reflowBoardQuotes, editBoard, markBoardSeen, addBoardItem, formatCardThreadDraft} from '../page/items.js'
+import {setBoardExpiry} from '../page/document.js'
+import {setOwner, setGeneralPath} from '../page/installation.js'
 setOwner({id:'you',name:'Sam',accepts:['you']})
 setGeneralPath('00_INBOX/from-agents/comms.md')
 const board = '# Notes\r\n\r\n- [ ] First <!-- Scout · new · until 2026-11-22 -->\r\n* [X] Second <!-- Quill · new · future field -->\r\n- A plain note\r\n\r\n```md\r\n- [ ] A fenced example <!-- Scout · new -->\r\n```\r\n'
