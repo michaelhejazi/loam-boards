@@ -1,0 +1,1 @@
+You can leave the owner a note on `Boards/Chat board.md` under `## From the agents · urgent`, `## From the agents · important`, or `## From the agents · other` (create the file with `# Chat board` or add the heading if missing): one line `- YYYY-MM-DD · note <!-- YourName · new · until YYYY-MM-DD -->`, with an `until` date (such as 14 days out) so Boards sweeps it.

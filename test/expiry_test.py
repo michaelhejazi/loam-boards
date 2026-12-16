@@ -85,6 +85,22 @@ class ExpiryTest(unittest.TestCase):
             self.assertEqual(sweep_file(missing, today, revisions=conflict_revs), 0)
             self.assertIn("Old", missing.read_text(encoding="utf-8"))
 
+    def test_sweep_board_expires_agent_notes_under_from_the_agents_headings(self):
+        board = (
+            "# Chat board\n\n"
+            "## From the agents · urgent\n"
+            "- 2030-04-06 · Still active <!-- Scout · new · until 2030-04-20 -->\n"
+            "## From the agents · other\n"
+            "- 2030-04-05 · Past due <!-- Scout · new · until 2030-04-19 -->\n"
+        )
+        kept_today, gone_today = sweep_board(board, date(2030, 4, 20))
+        self.assertEqual(len(gone_today), 1)
+        self.assertIn("Still active", kept_today)
+        self.assertNotIn("Past due", kept_today)
+        kept_next, gone_next = sweep_board(kept_today, date(2030, 4, 21))
+        self.assertEqual(len(gone_next), 1)
+        self.assertNotIn("Still active", kept_next)
+
 
 if __name__ == "__main__":
     unittest.main()
