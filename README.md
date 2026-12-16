@@ -4,16 +4,15 @@ Keep notes and next steps as cards or Markdown — beside each thread, on one sh
 
 - **Thread boards:** Open **Board** (or **Thread board** when both are on) in a thread’s header to view cards tied to that conversation. Choose **Add a note** (plain by default, with a small checkbox toggle when it’s a task), select a card’s text to edit it, or use its menu to start a new thread from the card, add or remove its checkbox, move it to another section, set an expiry date, or remove it.
 - **Chat board:** Open one shared board from anywhere in Chats — from the side rail on desktop or the top bar on phone (from the threads list or inside any thread) — as an overlay over what you are looking at. Closing it puts you right back where you were.
-- **Notes from agents:** Agents can leave you notes on the Chat board under `## From the agents · urgent`, `## From the agents · important`, or `## From the agents · other`, with an expiry date so old notes clear themselves. Turn **Notes from agents** off if you would rather keep the Chat board to yourself.
-- **Independent switches:** Turn **Thread boards**, **Chat board**, and **Notes from agents** on or off in **Settings → Plugins → Boards**. Turning a switch off hides its controls or stops agent guidance and leaves every board file untouched; turning it back on brings everything back. (If you turn **Chat board** off, turn **Notes from agents** off too.)
+- **Independent switches:** Turn **Thread boards** and **Chat board** on or off in **Settings → Plugins → Boards**. Turning either switch off hides its controls and stops its agent guidance while leaving every board file untouched; turning it back on brings everything back.
 - **Open in Files:** Opens the underlying Markdown file (`Boards/<Thread> — board.md` or `Boards/Chat board.md`) in Files.
 
 Requires Loam 0.2.35 or later (which provides optional-agent `chat.draft` alongside `rail.action`, `thread.list.action`, switch settings, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots). Each thread owns its file; `Boards/Chat board.md` is created on first open with `# Chat board` and standard vault frontmatter. The hourly schedule removes cards after their explicit expiry date across thread boards and the Chat board. General also clears dated entries older than 14 days on a daily schedule. Imported historical lines can be retained by their content digest in the plugin data folder. The card editor and file projection are adapted from Loam under the GNU Affero General Public License, version 3. See LICENSE at the repository root.
 
-## What changed in 0.3.3
+## What changed in 0.3.4
 
-- Adds a **Notes from agents** switch (`agent_notes`, on by default) in **Settings → Plugins → Boards**, paired with conditional persona guidance (`agent-notes.md`). While on, agents are told they can leave you a note on `Boards/Chat board.md` under `## From the agents · urgent`, `## From the agents · important`, or `## From the agents · other` (creating the file or heading if missing) with an `until` date so Boards sweeps it automatically. While off, agents are told nothing about leaving notes on the Chat board.
-- Because Loam evaluates one setting per conditional `agent.prompt`, turn **Notes from agents** off too if you turn **Chat board** off.
+- Removes the **Notes from agents** switch (`agent_notes`) and `agent-notes.md`; how the Chat board is used is left to each owner and their agents. Any stale `agent_notes` entry in `_settings/boards/values.json` is ignored.
+- Simplifies `agent-chat.md` and `agent.md` to short, factual descriptions of the shared boards and item format.
 - No new permissions or reach (remains compatible with Loam 0.2.35 or later).
 
 ## What changed in 0.3.1
