@@ -59,7 +59,7 @@ export async function activate(loam) {
   const editors = new WeakMap()
   const active = new Set()
   const mounted = new Map()
-  const prefs = { thread_boards: 'on', chat_board: 'on' }
+  const prefs = { thread_boards: 'off', chat_board: 'on' }
   const threadBoardsOn = () => prefs.thread_boards !== 'off'
   const chatBoardOn = () => prefs.chat_board !== 'off'
   const isChatBoardOpen = () => host?.state?.sheet?.kind === CHAT_BOARD_SHEET

@@ -1,7 +1,7 @@
 ---
 id: boards
 name: Boards
-version: 0.3.4
+version: 0.3.5
 author: Michael Hejazi
 api: 0
 kind: [extension]
@@ -25,7 +25,7 @@ contributes:
       label: Thread boards
       note: Keep a board in each thread’s header. Turning this off hides the button and keeps your board files untouched.
       choices: ["on", "off"]
-      default: "on"
+      default: "off"
       control: switch
     - key: chat_board
       label: Chat board
@@ -69,7 +69,7 @@ Keep notes and next steps as cards or Markdown — beside each thread, on one sh
 - **Chat board:** Open one shared board from the side rail on desktop or the top bar on phone — from the threads list or inside any thread — and close it right back to where you were.
 - **Thread boards:** Open **Board** in any thread’s header for notes tied to that conversation.
 - **Card actions:** From any card’s menu, choose **Start a thread** to open a new unsent chat draft quoting the card, or **Add checkbox** / **Remove checkbox** to switch between a plain card and a checkable task.
-- **Your choice:** Turn **Thread boards** and **Chat board** on or off below. Turning either switch off hides its controls and stops its agent guidance while leaving every board file untouched.
+- **Your choice:** Turn **Thread boards** and **Chat board** on or off below (**Chat board** starts on; **Thread boards** starts off). Turning either switch off hides its controls and stops its agent guidance while leaving every board file untouched.
 
 ---
 

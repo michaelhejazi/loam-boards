@@ -9,6 +9,11 @@ Keep notes and next steps as cards or Markdown — beside each thread, on one sh
 
 Requires Loam 0.2.35 or later (which provides optional-agent `chat.draft` alongside `rail.action`, `thread.list.action`, switch settings, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots). Each thread owns its file; `Boards/Chat board.md` is created on first open with `# Chat board` and standard vault frontmatter. The hourly schedule removes cards after their explicit expiry date across thread boards and the Chat board. General also clears dated entries older than 14 days on a daily schedule. Imported historical lines can be retained by their content digest in the plugin data folder. The card editor and file projection are adapted from Loam under the GNU Affero General Public License, version 3. See LICENSE at the repository root.
 
+## What changed in 0.3.5
+
+- Changes the default switches for new installs so **Chat board** starts **on** and **Thread boards** starts **off** (both remain independently toggleable in Settings; existing saved switch values are untouched).
+- No new permissions or reach (remains compatible with Loam 0.2.35 or later).
+
 ## What changed in 0.3.4
 
 - Removes the **Notes from agents** switch (`agent_notes`) and `agent-notes.md`; how the Chat board is used is left to each owner and their agents. Any stale `agent_notes` entry in `_settings/boards/values.json` is ignored.

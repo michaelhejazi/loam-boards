@@ -455,3 +455,23 @@ test('Start a thread surfaces a clear version message if an older host rejects a
     h.cleanup()
   }
 })
+
+test('activate defaults to Thread boards off and Chat board on when settings are absent', async () => {
+  const h = makeHarness({ settings: {}, chatBoardExists: false })
+  const dispose = await activate(h.loam)
+  try {
+    await new Promise(r => setTimeout(r, 10))
+    const rail = h.places['rail.action'][0]
+    const listAction = h.places['thread.list.action'][0]
+    const threadOpen = h.places['thread.header.action'].find(e => e.id === 'open')
+    const headerChat = h.places['thread.header.action'].find(e => e.id === 'chat-board')
+
+    assert.equal(threadOpen.when(), false)
+    assert.equal(rail.when(), true)
+    assert.equal(listAction.when({ wide: false }), true)
+    assert.equal(headerChat.when({ wide: false, placement: 'header' }), true)
+  } finally {
+    dispose()
+    h.cleanup()
+  }
+})
