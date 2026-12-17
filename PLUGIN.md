@@ -1,20 +1,29 @@
 ---
 id: boards
 name: Boards
-version: 0.3.5
+version: 0.3.6
 author: Michael Hejazi
 api: 0
 kind: [extension]
 places: [rail.action, thread.list.action, thread.header.action, app.overlay, files.viewer]
 icon: assets/icon.webp
-description: Keep a board beside each thread, one shared Chat board for quick thoughts, or both — as cards or Markdown.
+description: "A board you share with your agents: jot notes and tasks as cards, see what they add, and start a thread from any card."
 screenshots:
-  - src: assets/general-cards-1440-light.webp
-    src_dark: assets/general-cards-1440-dark.webp
-    caption: Keep the conversation alongside its cards
-  - src: assets/general-cards-390-light.webp
-    src_dark: assets/general-cards-390-dark.webp
-    caption: Add and check off notes on your phone
+  - src: assets/shots/chat-board.webp
+    src_dark: assets/shots/chat-board-dark.webp
+    caption: "One board for quick thoughts, open from anywhere in Chats"
+  - src: assets/shots/card-menu.webp
+    src_dark: assets/shots/card-menu-dark.webp
+    caption: "Every card has a menu: start a thread, move it, set an expiry"
+  - src: assets/shots/start-thread.webp
+    src_dark: assets/shots/start-thread-dark.webp
+    caption: "Start a thread from a card and it arrives quoted in your draft"
+  - src: assets/shots/thread-board.webp
+    src_dark: assets/shots/thread-board-dark.webp
+    caption: "Turn on Thread boards to keep a board beside each conversation"
+  - src: assets/shots/phone.webp
+    src_dark: assets/shots/phone-dark.webp
+    caption: "The same board on your phone"
 touches:
   record: write
   memory: none
@@ -62,14 +71,25 @@ contributes:
         setting: chat_board
         in: ["on"]
 ---
-Keep notes and next steps as cards or Markdown — beside each thread, on one shared **Chat board** for quick thoughts, or both. Add a plain note or toggle a checkbox when it is a task, start a new thread directly from any card, move it to another list, or give it an expiry date. Choose **Open in Files** to edit the same Markdown.
+One place to put a thought before it slips: a note, a task, an idea for later. Your agents can put things there too, and you see what is new the next time you open it. Every board is a plain Markdown file in your vault.
 
 ## What you can do
 
-- **Chat board:** Open one shared board from the side rail on desktop or the top bar on phone — from the threads list or inside any thread — and close it right back to where you were.
-- **Thread boards:** Open **Board** in any thread’s header for notes tied to that conversation.
-- **Card actions:** From any card’s menu, choose **Start a thread** to open a new unsent chat draft quoting the card, or **Add checkbox** / **Remove checkbox** to switch between a plain card and a checkable task.
-- **Your choice:** Turn **Thread boards** and **Chat board** on or off below (**Chat board** starts on; **Thread boards** starts off). Turning either switch off hides its controls and stops its agent guidance while leaving every board file untouched.
+- **Keep one Chat board.** Open **Board** from the side rail on a computer, or from the top bar on a phone. It opens over whatever you are looking at, and closing it puts you right back.
+- **Add a note in one tap.** Notes are plain by default. Switch on the small checkbox beside **Add a note** when it is a task you want to tick off.
+- **See what your agents added.** Their cards carry their name and a **New** mark until you press **Mark seen**.
+- **Start a thread from a card.** Choose **Start a thread** in a card’s menu and a new chat opens with the card quoted in your draft, ready to send.
+- **Keep it tidy.** Move a card to another list, add or remove its checkbox, or give it an expiry date. Boards removes it after that day.
+- **Keep a board beside a thread.** Turn on **Thread boards** and every thread gets its own **Board** button, for notes that belong to that conversation.
+- **Edit it as Markdown.** **Open in Files** shows the same board as a Markdown file.
+
+## How to use it
+
+1. Open **Board** and write your first note under **Add a note**.
+2. Use a card’s menu to start a thread from it, move it, or set an expiry.
+3. Turn **Chat board** and **Thread boards** on or off below. Turning either one off hides its buttons and leaves your board files as they are.
+
+Nothing leaves your server. Boards keeps its files in a `Boards` folder in your vault, and a small program removes expired cards once an hour.
 
 ---
 
