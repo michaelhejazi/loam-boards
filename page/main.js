@@ -3,7 +3,7 @@ import { boardProjection } from './document.js'
 import { installation, setOwner, setGeneralPath } from './installation.js'
 
 const CHAT_BOARD_SHEET = 'boards:chat-board'
-const CHAT_BOARD_INITIAL = '# Chat board\n\n'
+const CHAT_BOARD_INITIAL = '# Board\n\n'
 
 function chatBoardIcon(size = 18, dress = null) {
   const NS = 'http://www.w3.org/2000/svg'
@@ -98,9 +98,13 @@ export async function activate(loam) {
 
   const chatEditor = createEditor({
     id: '__chat_board__',
-    title: 'Chat board',
-    boardName: 'Chat board',
-    ariaLabel: 'Chat board',
+    // The shared board is just "Board", as on the rail (the owner, 2026-12-17:
+    // it is not a chat's board). Its file keeps the name `Chat board.md`, and
+    // older files open with a `# Chat board` heading, hence the alias.
+    title: 'Board',
+    titleAliases: ['Chat board'],
+    boardName: 'Board',
+    ariaLabel: 'Board',
     mode: 'modal',
     emptyBody: 'Jot a quick thought or next step here.',
     ui: loam.ui,
@@ -181,7 +185,7 @@ export async function activate(loam) {
     const { thread, state } = context
     let entry = editors.get(state)
     if (!entry) {
-      entry = createEditor({ thread, ui: loam.ui, data: loam.data, commands: loam.commands,
+      entry = createEditor({ thread, title: 'Thread board', titleAliases: ['Board'], ui: loam.ui, data: loam.data, commands: loam.commands,
         boardName: () => {
           const title = state?.thread?.title || thread?.title
           return title ? `${title} — board` : 'Board'
@@ -210,15 +214,15 @@ export async function activate(loam) {
       key: 'boards:chat-board',
       type: 'button',
       class: `iconbtn${ghost ? ' ghost' : ''}${expanded ? ' on' : ''}`,
-      title: 'Chat board',
-      'aria-label': 'Chat board',
+      title: 'Board',
+      'aria-label': 'Board',
       'data-plugin': 'boards',
       'data-boards-chat': 'true',
-      'aria-description': count ? `${count} new chat board items` : 'Open chat board',
+      'aria-description': count ? `${count} new board items` : 'Open board',
       'aria-expanded': String(expanded),
       onclick: openChatBoard,
     }, chatBoardIcon(18, dress),
-    count ? h('span', { class: 'navdot', 'aria-label': `${count} new chat board items` }) : null)
+    count ? h('span', { class: 'navdot', 'aria-label': `${count} new board items` }) : null)
   }
 
   loam.events.on('plugin.settings.changed', ({ id, values }) => {
@@ -252,11 +256,11 @@ export async function activate(loam) {
     loam.places.rail.action.add({
       id: 'chat-board',
       title: 'Board',
-      label: 'Chat board',
+      label: 'Board',
       when: () => chatBoardOn(),
       icon: size => chatBoardIcon(size, dress),
       active: () => isChatBoardOpen(),
-      badge: () => { const count = chatEditor.newCount(); return count ? `${count} new chat board items` : null },
+      badge: () => { const count = chatEditor.newCount(); return count ? `${count} new board items` : null },
       onclick: openChatBoard,
     })
   }

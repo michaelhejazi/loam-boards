@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.8
+
+- The shared board is now called **Board** everywhere you open it: its title, its buttons and its switch in Settings. It was "Chat board", which read as one chat's board. A thread's own board is titled **Thread board**.
+- The file stays `Boards/Chat board.md`, so nothing moves. A new board file starts with the heading `# Board`.
+- No new permissions or reach (still Loam 0.2.35 or later).
+
 ## 0.3.7
 
 - The README shows its pictures smaller: the Chat board beside the phone view, then a row of three, each opening full size.

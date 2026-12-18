@@ -27,7 +27,7 @@ function checkboxToggleIcon(size = 17, checked = false) {
 }
 
 export function createEditor({
-  ui, data, commands = null, thread = null, id = thread?.id ?? '__board__', title = 'Board',
+  ui, data, commands = null, thread = null, id = thread?.id ?? '__board__', title = 'Board', titleAliases = [],
   boardName = null, ariaLabel = 'Thread board', mode = 'thread',
   emptyBody = 'Keep a thought or a next step here.',
   read = null, write = null, openFile = null,
@@ -403,7 +403,7 @@ export function createEditor({
       const blocks = () => section.blocks.map(l => l.item ? item(l, section) : l.text.trim() ? description(section, l) : null)
       if (group) {
         const renderedBlocks = blocks().filter(Boolean)
-        if (section.key === 'top' && sectionName.toLowerCase() === title.toLowerCase() && !renderedBlocks.length) return null
+        if (section.key === 'top' && [title, ...titleAliases].some(name => name.toLowerCase() === sectionName.toLowerCase()) && !renderedBlocks.length) return null
         return h('div', { class: 'tt-board-group', key: section.key }, h(heading, { text: sectionName }), renderedBlocks)
       }
       const toggle = () => { if (closed) o.collapsed.delete(section.key); else o.collapsed.add(section.key); redraw() }

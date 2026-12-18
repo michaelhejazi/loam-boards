@@ -251,8 +251,8 @@ test('opening Chat board lazily creates Boards/Chat board.md (and folder if need
 
     assert.equal(h.host.state.sheet?.kind, 'boards:chat-board')
     assert.ok(h.calls.some(([k, m, p]) => k === 'request' && m === 'POST' && p === '/files/folder'))
-    assert.ok(h.calls.some(([k, m, p, b]) => k === 'request' && m === 'POST' && p === '/files/file' && b.path === 'Boards/Chat board.md' && b.text === '# Chat board\n\n'))
-    assert.ok(h.fileState?.text.includes('# Chat board'))
+    assert.ok(h.calls.some(([k, m, p, b]) => k === 'request' && m === 'POST' && p === '/files/file' && b.path === 'Boards/Chat board.md' && b.text === '# Board\n\n'))
+    assert.ok(h.fileState?.text.includes('# Board'))
 
     const overlay = h.places['app.overlay'][0]
     const nodes = overlay.render({ sheet: h.host.state.sheet })
@@ -314,7 +314,7 @@ test('card menu puts Start a thread first, toggles checkboxes, and composer chec
     assert.equal(h.commandRuns.length, 1)
     assert.equal(h.commandRuns[0][0], 'chat.draft')
     assert.equal(h.commandRuns[0][1].agent, 'scout')
-    assert.equal(h.commandRuns[0][1].text, '> Plain note with [[Link]]\n> — Scout · Nov 24, 2026 · Chat board · Ideas\n\n')
+    assert.equal(h.commandRuns[0][1].text, '> Plain note with [[Link]]\n> — Scout · Nov 24, 2026 · Board · Ideas\n\n')
     assert.equal(h.host.state.sheet, null)
 
     // Re-open Chat board and test Remove checkbox on checked card.

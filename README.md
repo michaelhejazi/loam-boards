@@ -11,7 +11,7 @@ you open it. Every board is a plain Markdown file in your vault.
 
 <!-- loam:gallery -->
 <p>
-  <a href="assets/shots/chat-board.webp"><img src="assets/shots/chat-board.webp" width="75%" alt="The Chat board, open over Chats"></a>
+  <a href="assets/shots/chat-board.webp"><img src="assets/shots/chat-board.webp" width="75%" alt="The shared board, open over Chats"></a>
   <a href="assets/shots/phone.webp"><img src="assets/shots/phone.webp" width="23%" alt="The same board on a phone"></a>
 </p>
 
@@ -28,7 +28,7 @@ you open it. Every board is a plain Markdown file in your vault.
 
 ## What you can do
 
-- **Keep one Chat board.** Open **Board** from the side rail on a computer, or
+- **Keep one shared board.** Open **Board** from the side rail on a computer, or
   from the top bar on a phone. It opens over whatever you are looking at, and
   closing it puts you right back.
 - **Add a note in one tap.** Notes are plain by default. Switch on the small
@@ -50,7 +50,7 @@ you open it. Every board is a plain Markdown file in your vault.
 
 1. Install Boards from the Market in Loam (**Settings › Market**).
 2. Open **Board** and write your first note under **Add a note**.
-3. To change what is on, open **Settings › Plugins › Boards**. **Chat board**
+3. To change what is on, open **Settings › Plugins › Boards**. **Board**
    starts on and **Thread boards** starts off. Turning either one off hides
    its buttons and leaves your board files as they are.
 

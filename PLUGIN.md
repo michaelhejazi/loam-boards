@@ -1,7 +1,7 @@
 ---
 id: boards
 name: Boards
-version: 0.3.7
+version: 0.3.8
 author: Michael Hejazi
 api: 0
 kind: [extension]
@@ -37,8 +37,8 @@ contributes:
       default: "off"
       control: switch
     - key: chat_board
-      label: Chat board
-      note: Keep one quick-capture board reachable from anywhere in Chats.
+      label: Board
+      note: Keep one shared board for quick thoughts, reachable from anywhere in Chats.
       choices: ["on", "off"]
       default: "on"
       control: switch
@@ -75,7 +75,7 @@ One place to put a thought before it slips: a note, a task, an idea for later. Y
 
 ## What you can do
 
-- **Keep one Chat board.** Open **Board** from the side rail on a computer, or from the top bar on a phone. It opens over whatever you are looking at, and closing it puts you right back.
+- **Keep one shared board.** Open **Board** from the side rail on a computer, or from the top bar on a phone. It opens over whatever you are looking at, and closing it puts you right back.
 - **Add a note in one tap.** Notes are plain by default. Switch on the small checkbox beside **Add a note** when it is a task you want to tick off.
 - **See what your agents added.** Their cards carry their name and a **New** mark until you press **Mark seen**.
 - **Start a thread from a card.** Choose **Start a thread** in a card’s menu and a new chat opens with the card quoted in your draft, ready to send.
@@ -87,7 +87,7 @@ One place to put a thought before it slips: a note, a task, an idea for later. Y
 
 1. Open **Board** and write your first note under **Add a note**.
 2. Use a card’s menu to start a thread from it, move it, or set an expiry.
-3. Turn **Chat board** and **Thread boards** on or off below. Turning either one off hides its buttons and leaves your board files as they are.
+3. Turn **Board** and **Thread boards** on or off below. Turning either one off hides its buttons and leaves your board files as they are.
 
 Nothing leaves your server. Boards keeps its files in a `Boards` folder in your vault, and a small program removes expired cards once an hour.
 
@@ -95,4 +95,4 @@ Nothing leaves your server. Boards keeps its files in a `Boards` folder in your 
 
 ## Technical details
 
-Thread boards read and save each thread’s Markdown using the revision returned when opened. The Chat board is an ordinary vault Markdown file at `Boards/Chat board.md`, created on first open with `# Chat board` and standard vault frontmatter, and read/saved with revision checks through Files. Conflicting edits stay in the tab for recovery. Scheduled cleanup scripts (`expiry.py`) run on the server to remove expired items from thread boards and the Chat board, and aged dated lines from the General board. Persona guidance follows the plugin’s switches: `agent.md` when `thread_boards` is `on` and `agent-chat.md` when `chat_board` is `on`. Requires Loam 0.2.35 or later (for optional-agent `chat.draft`, alongside `rail.action`, `thread.list.action`, settings switches, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots); on Loam hosts supporting conditional `thread.file`, turning off **Thread boards** also omits per-thread board paths from thread prompts and releases the managed-file rename/move/delete guard on existing thread board files while keeping them untouched on disk.
+Thread boards read and save each thread’s Markdown using the revision returned when opened. The shared board (**Board**) is an ordinary vault Markdown file at `Boards/Chat board.md`, created on first open with `# Chat board` and standard vault frontmatter, and read/saved with revision checks through Files. Conflicting edits stay in the tab for recovery. Scheduled cleanup scripts (`expiry.py`) run on the server to remove expired items from thread boards and the Chat board, and aged dated lines from the General board. Persona guidance follows the plugin’s switches: `agent.md` when `thread_boards` is `on` and `agent-chat.md` when `chat_board` is `on`. Requires Loam 0.2.35 or later (for optional-agent `chat.draft`, alongside `rail.action`, `thread.list.action`, settings switches, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots); on Loam hosts supporting conditional `thread.file`, turning off **Thread boards** also omits per-thread board paths from thread prompts and releases the managed-file rename/move/delete guard on existing thread board files while keeping them untouched on disk.
