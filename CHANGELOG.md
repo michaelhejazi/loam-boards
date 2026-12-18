@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.9
+
+- On a phone, a card's **New** tag sits on the same line as its author and date again, instead of raised above them.
+- No new permissions or reach (still Loam 0.2.35 or later).
+
 ## 0.3.8
 
 - The shared board is now called **Board** everywhere you open it: its title, its buttons and its switch in Settings. It was "Chat board", which read as one chat's board. A thread's own board is titled **Thread board**.

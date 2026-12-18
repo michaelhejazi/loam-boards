@@ -104,5 +104,5 @@
 [data-boards-chat].iconbtn .navdot { position:absolute; right:5px; top:5px; }
 @media (max-width:1099px) {
   .personal-board .tt-item-actions > .iconbtn { height:44px; }
-  .personal-board .tt-newtag { align-items:flex-start; }
+  .personal-board .tt-newtag { align-items:center; }
 }

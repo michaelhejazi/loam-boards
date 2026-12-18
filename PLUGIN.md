@@ -1,7 +1,7 @@
 ---
 id: boards
 name: Boards
-version: 0.3.8
+version: 0.3.9
 author: Michael Hejazi
 api: 0
 kind: [extension]
@@ -95,4 +95,4 @@ Nothing leaves your server. Boards keeps its files in a `Boards` folder in your 
 
 ## Technical details
 
-Thread boards read and save each thread’s Markdown using the revision returned when opened. The shared board (**Board**) is an ordinary vault Markdown file at `Boards/Chat board.md`, created on first open with `# Chat board` and standard vault frontmatter, and read/saved with revision checks through Files. Conflicting edits stay in the tab for recovery. Scheduled cleanup scripts (`expiry.py`) run on the server to remove expired items from thread boards and the Chat board, and aged dated lines from the General board. Persona guidance follows the plugin’s switches: `agent.md` when `thread_boards` is `on` and `agent-chat.md` when `chat_board` is `on`. Requires Loam 0.2.35 or later (for optional-agent `chat.draft`, alongside `rail.action`, `thread.list.action`, settings switches, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots); on Loam hosts supporting conditional `thread.file`, turning off **Thread boards** also omits per-thread board paths from thread prompts and releases the managed-file rename/move/delete guard on existing thread board files while keeping them untouched on disk.
+Thread boards read and save each thread’s Markdown using the revision returned when opened. The shared board (**Board**) is an ordinary vault Markdown file at `Boards/Chat board.md`, created on first open with `# Board` (older files keep `# Chat board`, read as the same title) and standard vault frontmatter, and read/saved with revision checks through Files. Conflicting edits stay in the tab for recovery. Scheduled cleanup scripts (`expiry.py`) run on the server to remove expired items from thread boards and the Chat board, and aged dated lines from the General board. Persona guidance follows the plugin’s switches: `agent.md` when `thread_boards` is `on` and `agent-chat.md` when `chat_board` is `on`. Requires Loam 0.2.35 or later (for optional-agent `chat.draft`, alongside `rail.action`, `thread.list.action`, settings switches, conditional `agent.prompt`, `thread.file`, thread header controls, and Markdown editing slots); on Loam hosts supporting conditional `thread.file`, turning off **Thread boards** also omits per-thread board paths from thread prompts and releases the managed-file rename/move/delete guard on existing thread board files while keeping them untouched on disk.
