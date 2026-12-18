@@ -4,9 +4,9 @@ import { existsSync, readFileSync } from 'node:fs'
 
 const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')
 
-test('PLUGIN.md is 0.3.6, defaults Thread boards off and Chat board on, and has no agent_notes', () => {
+test('PLUGIN.md is 0.3.7, defaults Thread boards off and Chat board on, and has no agent_notes', () => {
   const manifest = read('PLUGIN.md')
-  assert.match(manifest, /^version:\s+0\.3\.6$/m)
+  assert.match(manifest, /^version:\s+0\.3\.7$/m)
   assert.match(manifest, /key:\s+thread_boards[\s\S]*?default:\s+"off"/)
   assert.match(manifest, /key:\s+chat_board[\s\S]*?default:\s+"on"/)
   assert.doesNotMatch(manifest, /agent_notes/)

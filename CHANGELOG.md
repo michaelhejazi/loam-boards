@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.7
+
+- The README shows its pictures smaller: the Chat board beside the phone view, then a row of three, each opening full size.
+- No change to the code, and no new permissions or reach (still Loam 0.2.35 or later).
+
 ## 0.3.6
 
 - New pictures of Boards at work (the Chat board, a card's menu, starting a thread from a card, a thread board, and the phone), a shorter description, and a rewritten README and guide.

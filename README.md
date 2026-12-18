@@ -10,20 +10,20 @@ Your agents can put things there too, and you see what is new the next time
 you open it. Every board is a plain Markdown file in your vault.
 
 <!-- loam:gallery -->
-![One board for quick thoughts, open from anywhere in Chats](assets/shots/chat-board.webp)
-*One board for quick thoughts, open from anywhere in Chats.*
+<p>
+  <a href="assets/shots/chat-board.webp"><img src="assets/shots/chat-board.webp" width="75%" alt="The Chat board, open over Chats"></a>
+  <a href="assets/shots/phone.webp"><img src="assets/shots/phone.webp" width="23%" alt="The same board on a phone"></a>
+</p>
 
-![Every card has a menu: start a thread, move it, set an expiry](assets/shots/card-menu.webp)
-*Every card has a menu: start a thread, move it, set an expiry.*
+*One board for quick thoughts, open from anywhere in Chats, on your computer and your phone.*
 
-![Start a thread from a card and it arrives quoted in your draft](assets/shots/start-thread.webp)
-*Start a thread from a card and it arrives quoted in your draft.*
+<p>
+  <a href="assets/shots/card-menu.webp"><img src="assets/shots/card-menu.webp" width="32%" alt="A card's menu: start a thread, move it, set an expiry"></a>
+  <a href="assets/shots/start-thread.webp"><img src="assets/shots/start-thread.webp" width="32%" alt="Starting a thread from a card, quoted in your draft"></a>
+  <a href="assets/shots/thread-board.webp"><img src="assets/shots/thread-board.webp" width="32%" alt="A thread board beside its conversation"></a>
+</p>
 
-![Turn on Thread boards to keep a board beside each conversation](assets/shots/thread-board.webp)
-*Turn on Thread boards to keep a board beside each conversation.*
-
-![The same board on your phone](assets/shots/phone.webp)
-*The same board on your phone.*
+*Every card has a menu. Start a thread from a card and it arrives quoted in your draft. Turn on Thread boards to keep a board beside each conversation.*
 <!-- /loam:gallery -->
 
 ## What you can do
